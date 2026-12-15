@@ -1,0 +1,53 @@
+/* ==========================================================================
+   f2.css — 시안 F2 "부드러운 길잡이" (기본 시안 F 위에 얹는 효과만)
+   참고: CodePen 인기 작품들의 '미끄러지는 메뉴 표시'와 "sibling-index() and sibling-count() cards"(Stuart Robson)의
+        '형제 순서대로 차례차례 등장' 수법을 응용.
+   1 지금 보는 메뉴 표시가 항목 사이를 미끄러져 옮겨 감(PC 상단 · 휴대폰 아래 막대)
+   2 안내 데스크 칸이 하나씩 차례로 올라옴 · 3 섹션 제목 아래 세 줄 리본이 그려짐
+   끄는 법: index.html 에서 f2.css · f2.js 두 줄을 빼면 기본 시안 F 로 돌아간다.
+   ========================================================================== */
+
+/* 1 미끄러지는 메뉴 표시 */
+@media (min-width: 64rem) {
+  .nav { position: relative; }
+  .nav__list li { position: relative; z-index: 1; }
+  .nav__list a:hover, .nav__list a[aria-current="true"] { background: transparent; }
+  .nav__pill {
+    position: absolute; top: 0; left: 0; height: 100%; width: 0; z-index: 0;
+    border-radius: var(--radius-pill); background: var(--color-navy); opacity: 0; pointer-events: none;
+    transition: transform 420ms var(--ease-out), width 420ms var(--ease-out), opacity var(--dur-base);
+  }
+  .nav__pill--hover { background: var(--color-mint); }
+}
+.tabbar__line { position: absolute; top: 0; left: 0; width: calc(100% / 6); height: 3px; opacity: 0; pointer-events: none; transition: transform 420ms var(--ease-out), opacity var(--dur-base); }
+.tabbar__line::before { content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px; border-radius: 0 0 3px 3px; background: var(--color-teal); }
+@media (prefers-reduced-motion: reduce) { .nav__pill, .tabbar__line { transition: none; } }
+
+/* 2 안내 데스크 칸: 차례로 등장(형제 순서 → 지연 시간). sibling-index() 를 모르는 브라우저는 nth-child 값을 쓴다 */
+@media (prefers-reduced-motion: no-preference) {
+  .js .desk__grid .tile { animation: tile-in 760ms var(--ease-out) backwards; animation-delay: calc(0.85s + var(--i, 0) * 75ms); }
+  .desk__grid .tile:nth-child(2) { --i: 1; }
+  .desk__grid .tile:nth-child(3) { --i: 2; }
+  .desk__grid .tile:nth-child(4) { --i: 3; }
+  .desk__grid .tile:nth-child(5) { --i: 4; }
+  .desk__grid .tile:nth-child(6) { --i: 5; }
+  .desk__grid .tile:nth-child(7) { --i: 6; }
+  .desk__grid .tile:nth-child(8) { --i: 7; }
+  @supports (animation-delay: calc(sibling-index() * 1ms)) {
+    .js .desk__grid .tile { animation-delay: calc(0.85s + (sibling-index() - 1) * 75ms); }
+  }
+  @keyframes tile-in { from { opacity: 0; transform: translateY(18px); } }
+}
+
+/* 3 섹션 제목 아래 세 줄 리본(민트 · 청록 · 황금) — 제목이 화면에 들어오면 왼쪽에서 그려짐 */
+.sec-head h2 { position: relative; padding-bottom: 0.55rem; }
+.sec-head h2::after {
+  content: ""; position: absolute; left: 0; bottom: 0; width: min(100%, 8.5rem); height: 7px; border-radius: 2px;
+  background: linear-gradient(var(--ribbon-1) 0 33.3%, var(--ribbon-2) 33.3% 66.6%, var(--ribbon-3) 66.6%);
+  transform-origin: left;
+}
+.sec--mint .sec-head h2::after { background: linear-gradient(var(--color-paper) 0 33.3%, var(--ribbon-2) 33.3% 66.6%, var(--ribbon-3) 66.6%); }
+@media (prefers-reduced-motion: no-preference) {
+  .js .sec-head h2::after { transform: scaleX(0); transition: transform 900ms var(--ease-silk) 250ms; }
+  .js .sec-head.is-in h2::after { transform: scaleX(1); }
+}

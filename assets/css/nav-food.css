@@ -1,0 +1,107 @@
+/* nav-food.css — 2026-12-14 수정요청 반영분. 색·글꼴·간격은 tokens.css 변수만 쓴다.
+   1 섹션 위 이전 · 처음으로 · 2 맨 위로 · 3 더보기 창 · 4 메뉴 8개 배치 · 5 첫 화면 카드 8칸 · 6 주변 맛집 */
+
+section[tabindex="-1"]:focus { outline: none; }
+
+/* ---- 1 이전 · 처음으로 ------------------------------------------------------ */
+.secnav { display: none; }
+.js-nav .secnav { display: flex; gap: 0.45rem; margin-bottom: var(--space-s); position: relative; z-index: 2; }
+.secnav button, .secnav a {
+  display: inline-flex; align-items: center; gap: 0.35rem; min-height: 2.75rem; padding: 0.4rem 0.95rem;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-navy);
+  font: inherit; font-size: var(--step--1); font-weight: 700; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.secnav .ico { width: 1rem; height: 1rem; }
+.secnav button:hover, .secnav a:hover { background: var(--color-navy); color: var(--on-navy); }
+.sec--navy .secnav button, .sec--navy .secnav a { background: var(--color-navy-soft); border-color: var(--on-navy-line-strong); color: var(--on-navy); }
+.sec--navy .secnav button:hover, .sec--navy .secnav a:hover { background: var(--on-navy); color: var(--color-navy); }
+.sec--navy .secnav :focus-visible { outline-color: var(--color-beyond); }
+@media (min-width: 64rem) {
+  .js-nav .secnav { float: right; margin: 0; }
+}
+
+/* ---- 2 맨 위로 -------------------------------------------------------------- */
+.totop { display: none; }
+.js-nav .totop {
+  position: fixed; right: max(0.9rem, env(safe-area-inset-right)); bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 0.9rem); z-index: 55;
+  display: grid; place-items: center; align-content: center; width: 3.25rem; height: 3.25rem; border-radius: 50%;
+  background: var(--color-teal); color: var(--on-navy); border: 2px solid var(--color-paper); box-shadow: var(--shadow-lift); text-decoration: none;
+  opacity: 0; visibility: hidden; transform: translateY(10px);
+  transition: opacity var(--dur-base), transform var(--dur-base) var(--ease-out), visibility var(--dur-base), background-color var(--dur-fast);
+}
+.js-nav .totop.is-on { opacity: 1; visibility: visible; transform: none; }
+.totop:hover { background: var(--color-navy); }
+.totop .ico { width: 1.25rem; height: 1.25rem; stroke-width: 2.2; }
+.totop span { font-size: 0.62rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+@media (min-width: 64rem) { .js-nav .totop { right: 1.5rem; bottom: 1.5rem; } }
+
+/* ---- 3 더보기 창(휴대폰) ------------------------------------------------------ */
+html:not(.js-nav) .tabbar button { visibility: hidden; }
+.sheet { width: 100%; max-width: none; margin: auto 0 0; padding: var(--space-s) var(--gutter) calc(var(--space-s) + env(safe-area-inset-bottom)); border: 0; border-radius: var(--radius-l) var(--radius-l) 0 0; background: var(--color-paper); color: var(--color-navy); box-shadow: var(--shadow-dialog); }
+.sheet::backdrop { background: var(--color-scrim); }
+.sheet__list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.6rem; }
+.sheet__list li { grid-column: span 2; max-width: none; }
+.sheet__list li:nth-child(n+4) { grid-column: span 3; }
+.sheet__list a { display: grid; justify-items: center; align-content: center; gap: 0.35rem; min-height: 5.2rem; border-radius: var(--radius-m); background: var(--color-mint); font-size: var(--step--1); font-weight: 800; text-decoration: none; }
+.sheet__list a:active { background: var(--color-mint-deep); }
+.sheet__list .ico { width: 1.6rem; height: 1.6rem; color: var(--color-teal); }
+.sheet__close { width: 100%; min-height: 3rem; margin-top: 0.8rem; border: 0; border-radius: var(--radius-pill); background: var(--color-navy); color: var(--on-navy); font: inherit; font-weight: 800; cursor: pointer; }
+@media (prefers-reduced-motion: no-preference) {
+  .sheet[open] { animation: sheet-in 320ms var(--ease-out); }
+  @keyframes sheet-in { from { transform: translateY(40%); opacity: 0; } }
+}
+
+/* ---- 4 위 메뉴 8개: 좁은 PC 에서는 아이콘을 빼고 글자만 ---------------------------- */
+@media (min-width: 64rem) and (max-width: 95.99rem) {
+  .nav__list .ico, .brand__ev, .dday-chip span { display: none; }
+  .nav__list a { padding: 0.5rem 0.7rem; }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .nav__list { gap: 0; }
+  .nav__list a { padding: 0.5rem 0.5rem; font-size: 0.86rem; }
+}
+
+/* ---- 5 첫 화면 카드 8칸 ------------------------------------------------------- */
+.tile--help { grid-column: 1 / -1; min-height: 0; }
+.tile--food .tile__ico { stroke: var(--color-gold); }
+@media (min-width: 48rem) { .tile--help { grid-column: span 2; } }
+@media (min-width: 64rem) {
+  .desk__grid { grid-template-columns: repeat(20, minmax(0, 1fr)); }
+  .tile { grid-column: span 4; }
+  .tile--register, .tile--rooms { grid-column: span 5; }
+  .tile--time { grid-column: span 10; }
+}
+
+/* ---- 6 주변 맛집 -------------------------------------------------------------- */
+.food { display: grid; gap: var(--space-m); }
+.food__kinds, .food__links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.food [hidden] { display: none !important; }
+.food .tool { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+.food__kinds .tool[aria-pressed="true"] { background: var(--color-teal); color: var(--on-navy); }
+.food__empty { display: grid; justify-items: start; gap: 0.6rem; padding: var(--space-m); border-radius: var(--radius-l); background: var(--color-paper); border: var(--rule); }
+.food__note { font-size: var(--step--1); color: var(--color-muted); }
+.food .food__more { justify-self: center; justify-content: center; min-width: 14rem; }
+.food__list { list-style: none; padding: 0; display: grid; gap: 0.8rem; }
+.eat { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; max-width: none; padding: 1.15rem 1.15rem 1.05rem; border-radius: var(--radius-m); background: var(--color-paper); border: var(--rule); box-shadow: var(--shadow-card); }
+.eat__kind { font-size: var(--step--2); font-weight: 800; color: var(--color-gold-ink); }
+.eat h3 { font-family: var(--font-body); font-size: var(--step-1); font-weight: 800; }
+.eat__menu { font-weight: 700; color: var(--color-teal-ink); }
+.eat__memo { font-size: var(--step--1); color: var(--color-muted); }
+.eat__facts { display: grid; gap: 0.2rem; width: 100%; margin-top: 0.3rem; padding-top: 0.6rem; border-top: var(--rule); font-size: var(--step--1); }
+.eat__facts div { display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.5rem; }
+.eat__facts dt { font-weight: 800; color: var(--color-muted); }
+.eat__map { margin-top: auto; padding: 0.75rem 0 0.3rem; min-height: 2.75rem; font-size: var(--step--1); font-weight: 800; color: var(--color-teal-ink); }
+@media (min-width: 48rem) { .food__list { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 64rem) { .food__list { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---- 8 로마 숫자(사파이어Ⅰ·Ⅱ)가 앞 글자에 붙어 보이지 않게 ------------------------- */
+.leg b { letter-spacing: -0.01em; }
+
+/* ---- 9 첫 화면 장소: PC 에서는 방 이름을 한 줄에 하나씩(오른쪽 리본과 겹치지 않게) -------------- */
+.vsep { font-style: normal; }
+@media (min-width: 64rem) { .vsep { display: block; height: 0; overflow: hidden; } }
+
+/* 행사 중 · 끝난 뒤에는 D-day 대신 "진행 중" · "종료" 글자가 나온다 */
+.dday-chip b.is-word { font-family: var(--font-body); font-size: var(--step--1); font-weight: 800; letter-spacing: -0.02em; }
+.dday-chip:has(.is-word) span { display: none; }

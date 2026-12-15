@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>질문 화면 · 제39회 KOSETA 학술포럼</title>
+  <!-- 강사·사회자 전용: 안내 사이트 메뉴에 연결하지 않고 검색에도 안 나오게 한다 -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#1f2e52">
+
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-display@5.3.0/wght.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/noto-serif-display@5.3.0/wght-italic.css">
+
+  <link rel="stylesheet" href="./assets/css/tokens.css">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/board.css">
+  <script src="./assets/js/site-data.js" defer></script>
+  <script src="./assets/js/ask-lib.js" defer></script>
+  <script src="./assets/js/board.js" defer></script>
+</head>
+<body>
+  <svg class="rib" viewBox="0 0 420 640" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+    <path class="rib__1" d="M18 640 C 92 420 214 196 360 0 L 420 0 L 420 22 C 268 214 168 430 118 640 Z"/>
+    <path class="rib__2" d="M146 640 C 202 452 300 262 420 110 L 420 178 C 330 300 250 470 208 640 Z"/>
+    <path class="rib__3" d="M236 640 C 282 500 346 378 420 288 L 420 326 C 360 410 306 520 272 640 Z"/>
+  </svg>
+
+  <!-- [섹션] 들어가기: 강의실 · 세션 · 암호 -->
+  <main>
+    <section id="enter" class="enter" data-section="enter" data-enter>
+      <p class="it" lang="en" aria-hidden="true">Questions</p>
+      <h1>강의실 질문 화면</h1>
+      <p class="enter__who">강사 · 사회자용</p>
+      <form data-enter-form novalidate>
+        <fieldset>
+          <legend>강의실</legend>
+          <div class="picks picks--rooms">
+            <label><input type="radio" name="room" value="그랜드볼룸" checked>그랜드볼룸</label>
+            <label><input type="radio" name="room" value="에메랄드Ⅰ">에메랄드Ⅰ</label>
+            <label><input type="radio" name="room" value="에메랄드Ⅱ">에메랄드Ⅱ</label>
+            <label><input type="radio" name="room" value="사파이어Ⅰ">사파이어Ⅰ</label>
+            <label><input type="radio" name="room" value="사파이어Ⅱ">사파이어Ⅱ</label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>세션</legend>
+          <div class="picks">
+            <label><input type="radio" name="session" value="1" checked>세션 1 · 2. 1.(월)</label>
+            <label><input type="radio" name="session" value="2">세션 2 · 2. 2.(화)</label>
+          </div>
+        </fieldset>
+        <label class="enter__code" for="code">암호</label>
+        <input id="code" name="code" type="password" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="60" aria-describedby="enter-msg">
+        <button type="submit" class="act act--gold" data-enter-go>질문 화면 열기</button>
+        <p class="enter__msg" id="enter-msg" data-enter-msg role="status"></p>
+      </form>
+    </section>
+
+    <!-- [섹션] 질문 목록: 왼쪽은 강의실과 개수, 오른쪽은 공감 많은 순. 질문을 누르면 확대 -->
+    <section id="board" class="board" data-section="board" data-board hidden>
+      <header class="board__side">
+        <p class="it" lang="en" aria-hidden="true">Questions</p>
+        <h1 data-room tabindex="-1"></h1>
+        <p class="board__session" data-session></p>
+        <p class="board__count"><b data-left>0</b><span>남은 질문</span></p>
+        <p class="board__sync" data-sync role="status"></p>
+        <div class="board__tools">
+          <button type="button" class="act" data-full>전체 화면</button>
+          <button type="button" class="act" data-leave>강의실 바꾸기</button>
+        </div>
+        <details class="office">
+          <summary>사무국</summary>
+          <p data-test-state></p>
+          <button type="button" class="act" data-test></button>
+          <button type="button" class="act" data-export>모든 강의실 질문 엑셀로 받기</button>
+          <p data-office-msg role="status"></p>
+        </details>
+      </header>
+      <div class="board__list">
+        <p class="board__empty" data-empty>아직 질문이 없습니다.<span>안내 사이트 → 내 강의실 찾기 → 강사에게 질문하기</span></p>
+        <ol class="qs" data-list></ol>
+        <details class="hid" data-hid hidden>
+          <summary data-hid-title></summary>
+          <ol class="qs" data-hid-list></ol>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- [부품] 질문 하나를 화면 가득 -->
+  <dialog class="spot" data-spot aria-label="질문 크게 보기">
+    <p class="spot__meta" data-spot-meta></p>
+    <p class="spot__text" data-spot-text tabindex="-1"></p>
+    <div class="spot__bar">
+      <button type="button" class="act" data-prev>이전</button>
+      <button type="button" class="act" data-next>다음</button>
+      <button type="button" class="act act--gold" data-done></button>
+      <button type="button" class="act" data-hide></button>
+      <button type="button" class="act" data-close>목록으로</button>
+    </div>
+  </dialog>
+</body>
+</html>

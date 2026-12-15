@@ -1,0 +1,107 @@
+/* ==========================================================================
+   tokens.css — 시안 F "OFFICIAL POSTER · 안내 데스크"
+   콘셉트: 공식 포스터가 그대로 안내 데스크가 된다 — 포스터의 세 줄 리본(민트·청록·황금)이
+          연수자의 동선이 되어 등록 → 시간표 → 발표실 → 숙박으로 이끈다.
+   색은 공식 배너(banner-wide·banner-vertical)에서 직접 뽑았다. 디자인 값은 전부 여기에만.
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* ---- 색: 포스터에서 뽑은 다섯 색 ------------------------------------------ */
+  --color-ivory:       #f8faf7;   /* 포스터 왼쪽 판 */
+  --color-paper:       #ffffff;   /* 카드 */
+  --color-mint:        #e3f0e9;   /* 리본 1(밝은 띠)·세로 배너 아래 띠 */
+  --color-mint-deep:   #d3e7dc;   /* 민트 위 선·호버 */
+  --color-navy:        #1f2e52;   /* 포스터 오른쪽 판·KOSETA 글자 */
+  --color-navy-deep:   #18243f;   /* 남색 위 한 단계 어두운 판 */
+  --color-navy-soft:   #2a3a62;   /* 남색 위 카드 */
+  --color-teal:        #167466;   /* 리본 2·"FEBRUARY 2027"·일시/장소 라벨 */
+  --color-teal-ink:    #135f54;   /* 아이보리 위 작은 청록 글자(대비 확보) */
+  --color-gold:        #b07a2f;   /* 리본 3 */
+  --color-gold-light:  #d4b07c;   /* 남색 위 금빛 글자 */
+  --color-gold-ink:    #8a5d1f;   /* 아이보리 위 금빛 작은 글자 */
+  --color-gold-halo:   rgb(176 122 47 / 0.18);   /* "지금 단계" 점 둘레 */
+  --color-beyond:      #a3ddcb;   /* "Beyond" 민트 이탤릭 */
+  --color-water:       #b9d3dc;   /* 맛집 지도: 물 */
+  --color-road-edge:   #c3cfca;   /* 맛집 지도: 길 테두리 */
+  --color-road-main:   #ead9bd;   /* 맛집 지도: 국도(황금 리본을 옅게) */
+
+  /* ---- 역할 이름(부품 CSS 는 이 이름만 쓴다) ------------------------------- */
+  --color-bg:          var(--color-ivory);
+  --color-surface:     var(--color-paper);
+  --color-text:        var(--color-navy);
+  --color-muted:       #4d5868;   /* 세로 배너의 회색 글자 */
+  --color-faint:       #7b8494;
+  --color-line:        rgb(31 46 82 / 0.12);
+  --color-line-strong: rgb(31 46 82 / 0.28);
+  --color-accent:      var(--color-teal);
+  --color-focus:       var(--color-teal);
+  --color-now:         var(--color-gold);
+  --color-scrim:       rgb(24 36 63 / 0.55);
+
+  /* 남색 판 위 */
+  --on-navy:           #f8faf7;
+  --on-navy-muted:     #b9c3d6;
+  --on-navy-line:      rgb(248 250 247 / 0.16);
+  --on-navy-line-strong: rgb(248 250 247 / 0.34);
+
+  /* ---- 글꼴: 포스터 세리프(Noto Serif Display) + 본문 Pretendard ------------- */
+  --font-body: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: "Noto Serif Display Variable", "Noto Serif Display", "Noto Serif KR", Georgia, serif;
+  --font-display: var(--font-body);
+  --font-title: var(--font-body);
+
+  /* ---- 크기 ------------------------------------------------------------ */
+  --step--2: clamp(0.72rem, 0.7rem + 0.1vw, 0.78rem);
+  --step--1: clamp(0.84rem, 0.81rem + 0.15vw, 0.94rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --step-1:  clamp(1.15rem, 1.08rem + 0.4vw, 1.4rem);
+  --step-2:  clamp(1.35rem, 1.2rem + 0.75vw, 1.9rem);
+  --step-3:  clamp(1.7rem, 1.4rem + 1.4vw, 2.7rem);
+  --step-4:  clamp(2.1rem, 1.6rem + 2.4vw, 3.6rem);
+  --step-5:  clamp(2.8rem, 1.9rem + 4.2vw, 6.2rem);
+  --step-poster: clamp(3.2rem, 1.6rem + 6.6vw, 8.6rem);   /* "Beyond Innovation:" */
+  --leading-tight: 1.12;
+  --leading-body: 1.7;
+  --tracking-display: -0.03em;
+
+  /* ---- 간격 · 레이아웃 -------------------------------------------------- */
+  --space-3xs: 0.25rem;
+  --space-2xs: clamp(0.5rem, 0.46rem + 0.2vw, 0.63rem);
+  --space-xs:  clamp(0.75rem, 0.69rem + 0.3vw, 0.94rem);
+  --space-s:   clamp(1rem, 0.92rem + 0.4vw, 1.25rem);
+  --space-m:   clamp(1.5rem, 1.38rem + 0.6vw, 1.88rem);
+  --space-l:   clamp(2rem, 1.83rem + 0.8vw, 2.5rem);
+  --space-xl:  clamp(2.5rem, 2.2rem + 1.4vw, 3.75rem);
+  --space-2xl: clamp(3.5rem, 2.8rem + 3vw, 6rem);
+  --space-3xl: clamp(5rem, 3.8rem + 5vw, 9rem);
+  --content-max: 84rem;
+  --prose-max: 44rem;
+  --gutter: clamp(1.15rem, 0.5rem + 2.8vw, 3rem);
+  --header-h: 4.5rem;
+  --tabbar-h: 4.25rem;          /* 휴대폰 아래 메뉴 막대 */
+
+  /* ---- 모양 ------------------------------------------------------------ */
+  --radius-s: 6px;
+  --radius-m: 14px;
+  --radius-l: 22px;
+  --radius-pill: 999px;
+  --rule: 1px solid var(--color-line);
+  --rule-strong: 1px solid var(--color-line-strong);
+  --shadow-card: 0 1px 0 rgb(31 46 82 / 0.04), 0 10px 30px -18px rgb(31 46 82 / 0.35);
+  --shadow-lift: 0 2px 0 rgb(31 46 82 / 0.04), 0 22px 44px -22px rgb(31 46 82 / 0.45);
+  --shadow-dialog: 0 24px 80px rgb(10 16 32 / 0.45);
+  --shadow-tabbar: 0 -10px 30px -18px rgb(31 46 82 / 0.5);
+
+  /* ---- 리본 ------------------------------------------------------------ */
+  --ribbon-1: var(--color-mint);
+  --ribbon-2: var(--color-teal);
+  --ribbon-3: var(--color-gold);
+
+  /* ---- 움직임 ----------------------------------------------------------- */
+  --ease-out: cubic-bezier(0.2, 0.9, 0.1, 1);
+  --ease-silk: cubic-bezier(0.65, 0, 0.25, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-draw: 1600ms;           /* 리본이 그려지는 시간 */
+}

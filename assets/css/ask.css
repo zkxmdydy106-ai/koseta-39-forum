@@ -1,0 +1,147 @@
+/* ask.css — 강사에게 질문하기(#ask). 색·글꼴·간격은 tokens.css 변수만 쓴다.
+   1 남색 판(포스터 오른쪽) + 리본 · 2 여는 시간 · 3 강의실 문 다섯 개 · 4 질문 칸 · 5 다른 곳에서 들어오는 단추 */
+
+/* ---- 1 판 ------------------------------------------------------------------- */
+.ask {
+  position: relative; isolation: isolate; overflow: clip; display: grid; gap: var(--space-m);
+  margin-top: var(--space-xl); padding: var(--space-m) var(--space-s) var(--space-s);
+  border-radius: var(--radius-l); background: var(--color-navy); color: var(--on-navy);
+  scroll-margin-top: calc(var(--header-h) + var(--space-s));
+}
+.ask[hidden], .ask [hidden] { display: none; }
+/* 글 아래 빈 곳에만 그려지게 높이에서 글 높이를 뺀다 */
+.ribbons--ask { left: 0; bottom: 0; height: calc(100% - 14rem); width: auto; max-width: 30%; opacity: 0.9; transform: scaleX(-1); }
+@media (min-width: 64rem) { .ribbons--ask { -webkit-mask-image: linear-gradient(transparent, currentColor 35%); mask-image: linear-gradient(transparent, currentColor 35%); } }
+.ask__intro { display: grid; gap: 0.35rem; align-content: start; }
+.ask__intro .serif-it { font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem); line-height: 1; color: var(--color-beyond); }
+.ask__intro h3 { font-size: var(--step-3); font-weight: 800; letter-spacing: -0.04em; }
+.ask__state { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; font-weight: 800; color: var(--color-gold-light); font-variant-numeric: tabular-nums; }
+.ask[data-live="true"] .ask__state::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-gold-light); }
+.ask__how { font-size: var(--step--1); color: var(--on-navy-muted); }
+.ask :focus-visible { outline: 3px solid var(--color-beyond); outline-offset: 2px; }
+
+/* ---- 2 여는 시간(세션 시간이 아닐 때) ------------------------------------------- */
+.ask__times { list-style: none; padding: 0; display: grid; gap: 0.6rem; align-content: center; }
+.ask__times li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0 1rem; max-width: none;
+  padding: var(--space-s); border-radius: var(--radius-m); background: var(--color-navy-soft); border: 1px solid var(--on-navy-line);
+}
+.ask__times span { font-size: var(--step--1); font-weight: 700; color: var(--color-beyond); }
+.ask__times i { margin-left: 0.35rem; font-style: normal; color: var(--on-navy-muted); }
+.ask__times b { grid-column: 1; font-family: var(--font-serif); font-size: var(--step-3); font-weight: 400; line-height: 1.15; font-variant-numeric: lining-nums tabular-nums; }
+.ask__times em { grid-column: 2; grid-row: 1 / span 2; padding: 0.2rem 0.75rem; border: 1px solid var(--color-gold-light); border-radius: var(--radius-pill); font-style: normal; font-size: var(--step--2); font-weight: 800; color: var(--color-gold-light); }
+.ask__times .is-past em { border-color: var(--on-navy-line-strong); color: var(--on-navy-muted); }
+
+/* ---- 3 강의실 문 ---------------------------------------------------------------- */
+.ask__main { display: grid; gap: var(--space-s); align-content: start; }
+.ask__doors { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+.ask__doors button {
+  position: relative; display: grid; gap: 0.15rem; align-content: end; justify-items: start; min-height: 4.6rem; padding: 0.7rem 0.85rem;
+  border: 1px solid var(--on-navy-line-strong); border-top: 4px solid var(--color-teal); border-radius: var(--radius-s) var(--radius-s) var(--radius-m) var(--radius-m);
+  background: var(--color-navy-soft); color: var(--on-navy); text-align: left; cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.ask__doors button:first-child { grid-column: 1 / -1; }
+.ask__doors b { font-size: var(--step-0); font-weight: 800; letter-spacing: -0.01em; line-height: 1.25; }
+.ask__doors small { font-size: var(--step--2); font-weight: 700; color: var(--color-beyond); }
+.ask__doors i { position: absolute; top: 0.5rem; right: 0.6rem; font-style: normal; font-size: var(--step--2); font-weight: 800; color: var(--color-gold-light); }
+.ask__doors button:hover { border-color: var(--color-gold-light); }
+.ask__doors button[aria-expanded="true"] { background: var(--color-ivory); border-color: var(--color-gold); color: var(--color-navy); }
+.ask__doors button[aria-expanded="true"] small { color: var(--color-teal-ink); }
+.ask__doors button[aria-expanded="true"] i { color: var(--color-gold-ink); }
+
+/* ---- 4 질문 칸 ------------------------------------------------------------------- */
+.ask__form {
+  display: grid; gap: var(--space-xs); padding: var(--space-s); border-radius: var(--radius-m); background: var(--color-ivory); color: var(--color-navy);
+  scroll-margin-block: calc(var(--header-h) + var(--space-s)) calc(var(--tabbar-h) + var(--space-s));
+}
+.ask__form :focus-visible { outline-color: var(--color-focus); }
+.ask__form h4 { font-size: var(--step-1); font-weight: 800; letter-spacing: -0.01em; }
+.ask__sessions { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; padding: 0; border: 0; min-width: 0; }
+.ask__sessions label {
+  position: relative; display: grid; gap: 0.05rem; align-content: center; min-height: 3.25rem; padding: 0.45rem 0.85rem;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-m); background: var(--color-paper); font-weight: 800; line-height: 1.3; cursor: pointer;
+}
+.ask__sessions small { font-size: var(--step--2); font-weight: 600; color: var(--color-muted); }
+.ask__sessions input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.ask__sessions label:has(:checked) { border-color: var(--color-teal); background: var(--color-teal); color: var(--on-navy); }
+.ask__sessions label:has(:checked) small { color: var(--color-mint); }
+.ask__sessions label:has(:focus-visible) { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.ask__sessions label:has(:disabled) { background: transparent; border-style: dashed; color: var(--color-muted); cursor: not-allowed; }
+.ask__sessions input:disabled { cursor: not-allowed; }
+.ask__label { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; font-weight: 800; max-width: none; }
+.ask__label span { font-size: var(--step--1); font-weight: 600; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.ask__form textarea {
+  display: block; width: 100%; min-height: 8.5rem; padding: 0.85rem 1rem; resize: vertical; line-height: 1.6;
+  border: 1px solid var(--color-line-strong); border-radius: var(--radius-m); background: var(--color-paper);
+}
+.ask__form textarea:read-only { background: var(--color-mint); }
+.ask__form textarea[aria-invalid="true"] { border: 2px solid var(--color-gold-ink); }
+.ask__hint { font-size: var(--step--1); line-height: 1.55; color: var(--color-muted); max-width: none; }
+.ask__foot { display: grid; gap: 0.6rem; }
+.ask__send { width: 100%; border: 0; background: var(--color-teal); color: var(--on-navy); cursor: pointer; font-variant-numeric: tabular-nums; }
+.ask__send:hover { background: var(--color-navy); }
+.ask__send[aria-disabled="true"] { background: var(--color-mint-deep); color: var(--color-muted); cursor: default; }
+.ask__msg { min-height: 1.6em; font-size: var(--step--1); line-height: 1.6; font-weight: 700; max-width: none; }
+.ask__msg[data-kind="ok"] { color: var(--color-teal-ink); }
+.ask__msg[data-kind="bad"] { color: var(--color-gold-ink); }
+
+/* ---- 올라온 질문 · 공감 ---- */
+.ask__board { display: grid; gap: 0.7rem; margin-top: var(--space-2xs); }
+.ask__boardhead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 1rem; max-width: none; padding-top: var(--space-s); border-top: 2px solid var(--color-gold-light); }
+.ask__boardhead b { font-size: var(--step-1); font-weight: 800; letter-spacing: -0.01em; }
+.ask__boardhead span { margin-left: 0.2rem; font-family: var(--font-serif); font-weight: 400; font-size: 1.3em; line-height: 1; color: var(--color-gold-light); font-variant-numeric: lining-nums; }
+.ask__boardhead small { font-size: var(--step--2); font-weight: 600; color: var(--on-navy-muted); font-variant-numeric: tabular-nums; }
+.ask__none { max-width: none; padding: var(--space-s); border: 1px dashed var(--on-navy-line-strong); border-radius: var(--radius-m); color: var(--on-navy-muted); font-size: var(--step--1); font-weight: 700; }
+.ask__list { list-style: none; padding: 0; display: grid; gap: 0.5rem; }
+.ask__list li {
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.15rem 0.9rem; max-width: none; padding: 0.85rem 0.85rem 0.85rem 1rem;
+  border: 1px solid var(--on-navy-line); border-left: 4px solid var(--color-gold); border-radius: var(--radius-s) var(--radius-m) var(--radius-m) var(--radius-s); background: var(--color-navy-soft);
+}
+.ask__list p { max-width: none; font-weight: 700; line-height: 1.5; white-space: pre-line; }
+.ask__list small { font-size: var(--step--2); font-weight: 600; color: var(--on-navy-muted); font-variant-numeric: tabular-nums; }
+.ask__list button {
+  grid-column: 2; grid-row: 1 / span 2; display: grid; justify-items: center; align-content: center; min-width: 4rem; min-height: 4rem; padding: 0.35rem 0.6rem;
+  border: 1px solid var(--color-gold-light); border-radius: var(--radius-m); background: transparent; color: var(--color-gold-light); cursor: pointer;
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.ask__list button span { font-size: var(--step--2); font-weight: 800; }
+.ask__list button b { font-family: var(--font-serif); font-size: var(--step-2); font-weight: 500; line-height: 1.1; font-variant-numeric: lining-nums tabular-nums; }
+.ask__list button[aria-pressed="true"] { background: var(--color-gold-light); color: var(--color-navy); }
+@media (hover: hover) { .ask__list button:hover { background: var(--color-gold-light); color: var(--color-navy); } }
+.ask__list .is-done { border-left-color: var(--color-teal); }
+.ask__list .is-done p { color: var(--on-navy-muted); }
+.ask__more { min-height: 3rem; border: 1px solid var(--on-navy-line-strong); border-radius: var(--radius-pill); background: transparent; color: var(--on-navy); font-size: var(--step--1); font-weight: 800; cursor: pointer; }
+.ask__more:hover { background: var(--on-navy); color: var(--color-navy); }
+
+@media (min-width: 48rem) {
+  .ask { padding: var(--space-l); }
+  .ask__doors { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ask__doors button, .ask__doors button:first-child { grid-column: auto; min-height: 7rem; }
+  .ask__foot { grid-template-columns: auto 1fr; align-items: center; column-gap: var(--space-s); }
+  .ask__send { width: auto; min-width: 12rem; }
+  .ask__form { padding: var(--space-m); }
+}
+@media (min-width: 64rem) {
+  .ask { grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr); gap: var(--space-l); min-height: 23rem; }
+  .ask__times { grid-template-columns: 1fr 1fr; }
+  .ask__times li { align-content: end; min-height: 13rem; border-top: 4px solid var(--color-teal); }
+  .ask__times em { grid-row: 1; align-self: start; }
+  .ask__times b { grid-column: 1 / -1; }
+  .ask__form { scroll-margin-bottom: var(--space-m); }
+}
+@media (max-width: 63.99rem) { .ribbons--ask { left: auto; right: 0; top: 0; bottom: auto; height: 8.5rem; max-width: 34%; transform: scaleY(-1); } }
+
+/* ---- 5 다른 곳에서 들어오는 단추: 내 강의실 칸 · 시간표 · 교차도 이름 ------------------- */
+.leg__ask {
+  justify-self: start; min-height: 2.75rem; margin-top: 0.4rem; padding: 0.4rem 1rem; border: 0; border-radius: var(--radius-pill);
+  background: var(--color-gold-light); color: var(--color-navy); font-size: var(--step--1); font-weight: 800; cursor: pointer;
+}
+.leg__ask:hover { background: var(--color-paper); }
+.leg__ask:focus-visible { outline: 3px solid var(--color-beyond); outline-offset: 2px; }
+.leg__ask[hidden], .prog .ask-link[hidden] { display: none; }
+.prog .ask-link { display: inline-flex; align-items: center; min-height: 2.75rem; margin-top: 0.4rem; padding: 0.4rem 1.1rem; border-radius: var(--radius-pill); background: var(--color-gold-light); color: var(--color-navy); font-size: var(--step--1); font-weight: 800; text-decoration: none; }
+.prog .ask-link:hover { background: var(--color-paper); }
+.prog .ask-link:focus-visible { outline: 3px solid var(--color-beyond); outline-offset: 2px; }
+#rooms.is-asking .cross__lab text { cursor: pointer; }
+#rooms.is-asking .cross__lab text:hover { fill: var(--color-teal); text-decoration: underline; }

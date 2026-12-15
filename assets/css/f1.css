@@ -1,0 +1,49 @@
+/* ==========================================================================
+   f1.css — 시안 F1 "길을 따라" (기본 시안 F 위에 얹는 효과만)
+   참고: CodePen 인기 작품 "Simplified route"(Nick Watton)의 '경로 위를 점이 지나가는' 수법을 응용.
+   1 스크롤하면 헤더 아래 얇은 리본 선이 채워짐 · 2 셔틀 노선 위를 작은 버스 점이 오감
+   3 등록 네 걸음을 금빛 점이 차례로 지나가며 번호에 불이 켜짐
+   끄는 법: index.html 에서 f1.css · f1.js 두 줄을 빼면 기본 시안 F 로 돌아간다.
+   ========================================================================== */
+
+/* 1 스크롤 진행 선 (지원 브라우저만, 미지원이면 안 보임) */
+.scrollline { display: none; }
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scrollline {
+      display: block; position: fixed; top: var(--header-h); left: 0; right: 0; z-index: 49; height: 2px;
+      background: linear-gradient(90deg, var(--ribbon-2), var(--ribbon-3));
+      transform-origin: left; transform: scaleX(0); pointer-events: none;
+      animation: scroll-grow linear both; animation-timeline: scroll(root);
+    }
+    @keyframes scroll-grow { to { transform: scaleX(1); } }
+  }
+}
+
+/* 2 셔틀 노선: 노선을 가로로 두고(휴대폰도) 그 위를 버스 점이 오간다 */
+.route__line svg { overflow: visible; }
+.route__bus circle { fill: var(--color-ivory); stroke: var(--color-gold-light); stroke-width: 3; }
+.route__bus .route__bus-in { fill: var(--color-navy); stroke: none; }
+@media (max-width: 63.99rem) {
+  .route__line svg { width: 100%; height: 3.5rem; transform: none; }
+}
+
+/* 3 등록 네 걸음: 금빛 점이 1 → 4 로 걸어가고, 지나간 번호는 청록으로 켜진다(PC) */
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .steps::after {
+    content: ""; position: absolute; top: calc(1.5rem - 7px); left: calc(1.5rem - 7px);
+    width: 14px; height: 14px; border-radius: 50%; z-index: 2;
+    background: var(--color-gold); box-shadow: 0 0 0 5px var(--color-gold-halo); opacity: 0;
+  }
+  .js .steps.is-in::after { animation: walk 2.8s var(--ease-silk) 0.5s forwards; }
+  @keyframes walk {
+    0%   { opacity: 0; left: calc(1.5rem - 7px); }
+    8%   { opacity: 1; }
+    100% { opacity: 1; left: calc(75% + 0.75 * var(--space-m) + 1.5rem - 7px); }
+  }
+  .js .steps.is-in li:not(.is-key) .steps__no { animation: lit 0.5s var(--ease-out) forwards; }
+  .js .steps.is-in li:nth-child(1) .steps__no { animation-delay: 0.6s; }
+  .js .steps.is-in li:nth-child(3) .steps__no { animation-delay: 2.3s; }
+  .js .steps.is-in li:nth-child(4) .steps__no { animation-delay: 3.1s; }
+  @keyframes lit { to { background: var(--color-teal); color: var(--on-navy); border-color: var(--color-teal); } }
+}
