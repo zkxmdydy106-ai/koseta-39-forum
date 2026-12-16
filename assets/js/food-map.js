@@ -106,9 +106,9 @@
     Promise.all([css("leaflet@1.9.4/dist/leaflet.css"), css("leaflet.markercluster@1.5.3/dist/MarkerCluster.css"), js("leaflet@1.9.4/dist/leaflet.js"), js("./assets/js/food-map-base.js")])
       .then(function () { return js("leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"); })
       .then(function () {
-        var still = matchMedia("(prefers-reduced-motion: reduce)").matches, touch = matchMedia("(pointer: coarse)").matches;
-        // 휴대폰에서 한 손가락은 화면 스크롤, 두 손가락은 지도 이동
-        map = L.map(canvas, { scrollWheelZoom: false, dragging: !touch, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still, maxZoom: 17, zoomSnap: 0.5, maxBoundsViscosity: 1, zoomControl: false });
+        var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        // 휴대폰에서도 한 손가락으로 지도 이동, 두 손가락으로 확대·축소(페이지는 지도 밖을 밀어 내린다)
+        map = L.map(canvas, { scrollWheelZoom: false, dragging: true, zoomAnimation: !still, fadeAnimation: !still, markerZoomAnimation: !still, maxZoom: 17, zoomSnap: 0.5, maxBoundsViscosity: 1, zoomControl: false });
         // 마우스를 지도 위로 옮기면 휠로 확대·축소. 페이지를 내리다 지도가 마우스 밑으로 지나갈 때는 페이지가 계속 내려간다
         canvas.addEventListener("mousemove", function (e) { if (e.movementX || e.movementY) map.scrollWheelZoom.enable(); });
         canvas.addEventListener("mouseleave", function () { map.scrollWheelZoom.disable(); });
