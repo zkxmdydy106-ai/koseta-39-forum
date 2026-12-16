@@ -39,7 +39,7 @@
 .fpin.has-photo i { left: 1px; width: 44px; height: 44px; border-radius: 50%; transform: none; overflow: hidden; border-width: 3px; }
 .fpin.has-photo i b { transform: none; }
 .fpin.has-photo i img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.fpin.has-photo::after { content: ""; position: absolute; left: 50%; top: 42px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: var(--color-paper); filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.18)); }
+.fpin.has-photo::after { content: ""; position: absolute; left: 50%; top: 42px; transform: translateX(-50%); border: 7px solid transparent; border-top-color: var(--color-paper); }
 .leaflet-marker-icon.is-on .fpin.has-photo::after, .leaflet-marker-icon:hover .fpin.has-photo::after { border-top-color: var(--color-navy); }
 .fpin.has-photo .fpin__name { top: 54px; }
 .fpin__name { position: absolute; left: 50%; top: 38px; transform: translateX(-50%); display: none; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--color-paper); color: var(--color-navy); font-size: 12px; font-weight: 800; line-height: 1.4; white-space: nowrap; box-shadow: var(--shadow-card); }
