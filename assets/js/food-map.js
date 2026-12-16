@@ -62,8 +62,13 @@
     map.on("moveend zoomend resize", layNames);
   }
 
+  /* 식당 사진: site-data.js 의 photo(예 "food/01.jpg" → assets/img/food/01.jpg). 없거나 못 불러오면 종류 첫 글자를 보여 준다 */
+  function photoOf(it) { return it.photo ? "./assets/img/" + String(it.photo).replace(/^\.?\/?(assets\/img\/)?/, "") : ""; }
+
   function popup(it) {
     var d = el("div", "fpop");
+    var src = photoOf(it);
+    if (src) { var im = el("img", "fpop__photo"); im.src = src; im.alt = ""; im.loading = "lazy"; im.width = 240; im.height = 150; im.onerror = function () { im.remove(); }; d.appendChild(im); }
     if (it.kind) d.appendChild(el("p", "fpop__kind", it.kind));
     d.appendChild(el("p", "fpop__name", it.name));
     if (it.menu) d.appendChild(el("p", "fpop__menu", it.menu));
@@ -76,8 +81,12 @@
   }
 
   function pin(it) {
-    var span = el("span", "fpin"), i = el("i"); i.appendChild(el("b", "", (it.kind || "맛").charAt(0))); span.appendChild(i); span.appendChild(el("span", "fpin__name", it.name));
-    var m = L.marker(it.at, { icon: L.divIcon({ className: "", html: span.outerHTML, iconSize: [34, 42], iconAnchor: [17, 38], popupAnchor: [0, -34] }) });
+    var src = photoOf(it), span = el("span", "fpin" + (src ? " has-photo" : "")), i = el("i"); i.appendChild(el("b", "", (it.kind || "맛").charAt(0)));
+    // 사진은 글자 위에 덮는다. 못 불러오면 사진만 지워져 글자가 다시 보인다
+    if (src) { var im = el("img"); im.src = src; im.alt = ""; im.setAttribute("onerror", "this.parentNode.parentNode.classList.remove('has-photo');this.remove()"); i.appendChild(im); }
+    span.appendChild(i); span.appendChild(el("span", "fpin__name", it.name));
+    var size = src ? [46, 54] : [34, 42], tip = src ? [23, 52] : [17, 38];
+    var m = L.marker(it.at, { icon: L.divIcon({ className: "", html: span.outerHTML, iconSize: size, iconAnchor: tip, popupAnchor: [0, src ? -48 : -34] }) });
     m.bindPopup(popup(it), { maxWidth: 260, autoPanPadding: [24, 24] });
     m.on("add", function () { var e = m.getElement(); if (e) e.setAttribute("aria-label", it.name + (it.menu ? ", " + it.menu : "")); });
     m.on("popupopen popupclose", function (e) { var x = m.getElement(); if (x) x.classList.toggle("is-on", e.type === "popupopen"); });
