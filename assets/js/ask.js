@@ -205,16 +205,24 @@
     if (key === where()) paintList();
     ASK.call(null, GIVE_UP, "?room=" + encodeURIComponent(r) + "&session=" + s).then(function (d) {
       if (!d.ok) throw new Error(d.code);
-      var kept = (had.items || []).filter(function (it) { return it.fresh > Date.now(); });
-      had.items = d.items;
-      // 방금 내가 보낸 질문과 공감은 목록이 따라올 때까지 내 화면의 값을 쓴다
-      kept.forEach(function (it) {
-        var same = had.items.filter(function (x) { return x.id === it.id; })[0];
-        if (same) { same.up = it.up; same.fresh = it.fresh; } else if (it.mine) had.items.push(it);
-      });
-      had.time = Date.now();
+      take(had, d.items);
     }).catch(function () { had.bad = true; }).then(function () { if (key === where()) ASK.calm(paintList); });
     next();
+  }
+  /* 새로 받은 목록으로 바꾼다. 방금 내가 보낸 질문과 공감은 목록이 따라올 때까지 내 화면의 값을 쓴다 */
+  function take(had, items) {
+    var kept = (had.items || []).filter(function (it) { return it.fresh > Date.now(); });
+    had.items = items;
+    kept.forEach(function (it) {
+      var same = had.items.filter(function (x) { return x.id === it.id; })[0];
+      if (same) { same.up = it.up; same.fresh = it.fresh; } else if (it.mine) had.items.push(it);
+    });
+    had.time = Date.now(); had.bad = false;
+  }
+  /* 저장소와 같은 순서: 답변 안 한 질문 먼저, 공감 많은 순, 같으면 새 질문 위. 공감을 누르면 그 자리에서 바로 다시 줄 세운다 */
+  function shown(it) { return Math.max(it.up, votes[it.id] ? 1 : 0); }
+  function order(items) {
+    return items.slice().sort(function (a, b) { return (a.done - b.done) || (shown(b) - shown(a)) || (b.at - a.at); });
   }
   function addMine(s, r, it) {
     var had = got[r + "|" + s];
@@ -225,7 +233,7 @@
   }
 
   function paintList() {
-    var had = got[where()] || {}, items = had.items || [];
+    var had = got[where()] || {}, items = order(had.items || []);
     sync.textContent = had.bad ? "목록을 새로 받지 못함" : had.time ? "1분마다 새로 고침 · " + ASK.hm(had.time) : "";
     total.textContent = had.items ? items.length : "";
     none.hidden = items.length > 0;
@@ -243,7 +251,7 @@
       var on = !!votes[it.id];
       $("small", li).textContent = ASK.hm(it.at) + (it.mine ? " · 방금 보냄" : "") + (it.done ? " · 답변함" : "");
       $("button", li).setAttribute("aria-pressed", String(on));
-      $("button b", li).textContent = Math.max(it.up, on ? 1 : 0);
+      $("button b", li).textContent = shown(it);
       li.classList.toggle("is-done", !!it.done);
     });
   }
@@ -263,8 +271,13 @@
       paintList();
     }
     voting[id] = true; live.textContent = ""; put(on, was + (on ? 1 : -1));
-    ASK.call({ action: "up", q: id, device: device, on: on }, GIVE_UP).then(function (d) {
-      if (d.ok) { put(on, d.up); return; }
+    var key = where();
+    ASK.call({ action: "up", q: id, device: device, on: on, room: room, session: session() }, GIVE_UP).then(function (d) {
+      if (d.ok) {
+        // 답에 그 강의실의 최신 목록이 함께 오면 다른 사람들의 공감도 바로 반영하고, 다음 새로 고침을 1분 뒤로 미룬다
+        if (d.items && key === where()) { take(had, d.items); had.at = Date.now(); had.gap = EVERY + Math.random() * 10000; next(); }
+        put(on, d.up); return;
+      }
       put(!on, was);
       if (d.code === "gone") { had.items = had.items.filter(function (x) { return x.id !== id; }); paintList(); }
       tell(d.code === "gone" ? "사회자가 내린 질문입니다." : d.code === "closed" ? "질문 받는 시간이 끝나 공감이 저장되지 않았습니다." : "");

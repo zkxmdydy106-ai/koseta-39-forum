@@ -18,6 +18,13 @@
 .ask__state { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.4rem; font-weight: 800; color: var(--color-gold-light); font-variant-numeric: tabular-nums; }
 .ask[data-live="true"] .ask__state::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--color-gold-light); }
 .ask__how { font-size: var(--step--1); color: var(--on-navy-muted); }
+/* 사회자용 질문 화면 단추: 참가자 단추보다 한 단계 낮게, 테두리만 */
+.ask__host {
+  justify-self: start; margin-top: 0.6rem; padding: 0.45rem 0.9rem; border-radius: var(--radius-pill);
+  border: 1px solid var(--on-navy-line-strong); color: var(--color-gold-light);
+  font-size: var(--step--1); font-weight: 700; text-decoration: none; transition: background-color 0.2s, border-color 0.2s;
+}
+.ask__host:hover { background: var(--color-navy-soft); border-color: var(--color-gold-light); }
 .ask :focus-visible { outline: 3px solid var(--color-beyond); outline-offset: 2px; }
 
 /* ---- 2 여는 시간(세션 시간이 아닐 때) ------------------------------------------- */

@@ -6,7 +6,7 @@
 (function () {
   "use strict";
   var $ = function (s, r) { return (r || document).querySelector(s); };
-  var ASK = window.ASK, EVERY = 10000, GIVE_UP = 20000;   // 새 질문 확인 간격 · 응답을 기다리는 시간
+  var ASK = window.ASK, EVERY = 5000, GIVE_UP = 20000;    // 새 질문 확인 간격 · 응답을 기다리는 시간
   var enter = $("[data-enter]"), form = $("[data-enter-form]"), note = $("[data-enter-msg]"), go = $("[data-enter-go]");
   var board = $("[data-board]"), list = $("[data-list]"), empty = $("[data-empty]"), sync = $("[data-sync]");
   var hid = $("[data-hid]"), hidList = $("[data-hid-list]"), office = $("[data-office-msg]"), test = $("[data-test]");
@@ -65,7 +65,7 @@
   function lost(why) { sync.textContent = why || "새 질문을 확인하지 못했습니다. 다시 연결하는 중"; sync.classList.add("is-bad"); }
   function take(d) {
     items = d.items; testing = !!d.testing;
-    sync.textContent = "10초마다 확인 · " + clock(); sync.classList.remove("is-bad");
+    sync.textContent = "5초마다 확인 · " + clock(); sync.classList.remove("is-bad");
     ASK.calm(paint);
   }
 
